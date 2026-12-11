@@ -1,12 +1,17 @@
 import React from 'react';
 
-const branchesData = {
+type Branch = {
+  name: string;
+  phone?: string;
+};
+
+const branchesData: Record<string, Branch[]> = {
   직영원: [
     { name: '도안 18블럭', phone: '010-3482-2016' },
     { name: '가오원', phone: '010-8428-2478' },
   ],
   '대전 서구': [
-    { name: '도안 15블럭', phone: '010-7560-9889' },
+    { name: '도안 15블럭' },
     { name: '도안 상대원', phone: '010-4825-9387' },
     { name: '도안 호수원', phone: '010-4071-2939' },
     { name: '내동원', phone: '010-5565-1029' },
@@ -27,6 +32,7 @@ const branchesData = {
     { name: '중리원', phone: '010-8448-9993' },
   ],
   세종: [{ name: '나성원', phone: '010-5656-1959' }],
+  해외지점: [{ name: '싱가포르', phone: '010-3522-1425' }],
 };
 
 const Branches: React.FC = () => {
@@ -62,12 +68,14 @@ const Branches: React.FC = () => {
                 {branches.map((branch) => (
                   <li key={branch.name} className="flex justify-between items-center">
                     <span className="text-gray-800 font-semibold">{branch.name}</span>
-                    <a
-                      href={`tel:${branch.phone}`}
-                      className="text-gray-600 hover:text-[#D35400] transition-colors tabular-nums"
-                    >
-                      {branch.phone}
-                    </a>
+                    {branch.phone && (
+                      <a
+                        href={`tel:${branch.phone}`}
+                        className="text-gray-600 hover:text-[#D35400] transition-colors tabular-nums"
+                      >
+                        {branch.phone}
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>
