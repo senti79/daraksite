@@ -29,20 +29,6 @@ const publications: PublicationItem[] = [
         borderClassName: 'border-[#065F46]/15',
         loading: 'lazy',
     },
-    {
-        image: 'grammar_m1.jpg',
-        alt: '다락서원 중등1 문법 완성',
-        description: (
-            <>
-                중학교 1학년에 맞는 국어 문법 문제집입니다.<br />
-                개념 이해, 실전 문제 풀이, 심화 문제 풀이를 통해<br />
-                문법의 첫 시작인 중학교 1학년 문법을 완전히 이해합니다.
-            </>
-        ),
-        wrapperClassName: 'max-w-[300px] sm:max-w-[360px] md:max-w-[420px] mx-auto',
-        borderClassName: 'border-[#065F46]/15',
-        loading: 'lazy',
-    },
 ];
 
 const Publications: React.FC = () => {
