@@ -1,50 +1,48 @@
 
 import React from 'react';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 
-// Import Swiper styles
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
+interface PublicationItem {
+    image: string;
+    alt: string;
+    description: React.ReactNode;
+    wrapperClassName: string;
+    borderClassName: string;
+    loading: 'eager' | 'lazy';
+}
 
-const publications = [
+const publications: PublicationItem[] = [
     {
-        title: '다락서원 동시집',
-        tagline: '아이들이 시인이 되는 곳',
-        description: (
-            <>
-                <span className="md:hidden">
-                    초등 저학년 아이들이<br />
-                    직접 쓴 동시와 그림을 모았습니다.<br /><br />
-                    아이들의 순수한 마음이 종이에 그대로 담겨,<br />
-                    한 권의 시집이 됩니다.
-                </span>
-                <span className="hidden md:inline">
-                    초등 저학년 아이들이 직접 쓴 동시와 그림을 모았습니다. 아이들의 순수한 마음이 종이에 그대로 담겨, 한 권의 시집이 됩니다.
-                </span>
-            </>
-        ),
-        images: ['poem_0.png', 'poem_1.png', 'poem_3.png', 'poem_4.png', 'poem_5.png', 'poem_6.png', 'poem_7.png', 'poem_8.png']
+        image: 'publications_poems.jpg',
+        alt: '아이들이 시인이 되는 곳 다락서원 동시집',
+        description:
+            '초등 저학년 아이들이 직접 쓴 동시와 그림을 모았습니다. 아이들의 순수한 마음이 종이에 그대로 담겨, 한 권의 시집이 됩니다.',
+        wrapperClassName: 'max-w-2xl mx-auto',
+        borderClassName: 'border-[#D35400]/10',
+        loading: 'eager',
     },
     {
-        title: '다락서원 독후감',
-        tagline: '아이들이 작가가 되는 곳',
+        image: 'publications_essays.jpg',
+        alt: '아이들이 작가가 되는 곳 다락서원',
+        description:
+            '책을 읽고 난 뒤의 생각을 저마다의 글로 탄생시켰습니다. 어린이들은 독서록으로 책과 만난 경험을 기록했고, 청소년들은 자신의 생각과 감상을 담아 글을 완성했습니다.',
+        wrapperClassName: 'max-w-2xl mx-auto',
+        borderClassName: 'border-[#065F46]/15',
+        loading: 'lazy',
+    },
+    {
+        image: 'grammar_m1.jpg',
+        alt: '다락서원 중등1 문법 완성',
         description: (
             <>
-                <span className="md:hidden">
-                    일 년에 한 번, 아이들이 쓴<br />
-                    글을 모아 출판합니다.<br /><br />
-                    자신의 글이 책이 되는 놀라운 경험을 통해<br />
-                    작가의 꿈을 키울 수 있습니다.
-                </span>
-                <span className="hidden md:inline">
-                    일 년에 한 번, 아이들이 쓴 글을 모아 출판합니다. 자신의 글이 책이 되는 놀라운 경험을 통해 작가의 꿈을 키울 수 있습니다.
-                </span>
+                중학교 1학년에 맞는 국어 문법 문제집입니다.<br />
+                개념 이해, 실전 문제 풀이, 심화 문제 풀이를 통해<br />
+                문법의 첫 시작인 중학교 1학년 문법을 완전히 이해합니다.
             </>
         ),
-        images: ['review_0.png', 'review_1.png', 'review_2.png', 'review_3.png', 'review_4.png', 'review_5.png', 'review_6.png', 'review_7.png', 'review_8.png', 'review_9.png', 'review_10.png', 'review_11.png', 'review_12.png', 'review_13.png']
-    }
+        wrapperClassName: 'max-w-[300px] sm:max-w-[360px] md:max-w-[420px] mx-auto',
+        borderClassName: 'border-[#065F46]/15',
+        loading: 'lazy',
+    },
 ];
 
 const Publications: React.FC = () => {
@@ -55,71 +53,35 @@ const Publications: React.FC = () => {
         <section id="publications" className="py-20 md:py-24 bg-white">
             <div className="container mx-auto px-6">
                 <div className="text-center mb-16">
-                    <h2 className="text-3xl md:text-4xl font-bold text-[#3D3B3A]"><span className="text-highlight">다락서원 출판 도서</span></h2>
-                    <p className="mt-4 text-lg text-gray-600 ">
+                    <h2 className="text-3xl md:text-4xl font-bold text-[#3D3B3A]">
+                        <span className="text-highlight">다락서원 출판 도서</span>
+                    </h2>
+                    <p className="mt-4 text-lg text-gray-600">
                         아이들의 상상력과 글솜씨가 <br className="md:hidden" />
                         책으로 피어납니다.
                     </p>
                 </div>
-                <div className="space-y-20 md:space-y-24">
-                    {publications.map((pub, index) => (
-                        <div key={index} className="grid md:grid-cols-5 gap-10 md:gap-12 items-center">
-                            <div className={`md:col-span-2 w-full ${index % 2 !== 0 ? 'md:order-2' : 'md:order-1'}`}>
-                                <div className="max-w-[65%] mx-auto md:max-w-none rounded-2xl shadow-xl border-2 md:border-4 border-[#D35400]/10 overflow-hidden relative bg-white"
-                                    style={{ touchAction: 'pan-y' }}>
-                                    <div className="relative w-full pb-[133.33%]">
-                                        <div className="absolute inset-0">
-                                            <Swiper
-                                                modules={[Navigation, Pagination, Autoplay]}
-                                                spaceBetween={0}
-                                                slidesPerView={1}
-                                                navigation
-                                                pagination={{ clickable: true }}
-                                                autoplay={{ delay: 3000, disableOnInteraction: false }}
-                                                loop={true}
-                                                touchStartPreventDefault={false}
-                                                touchMoveStopPropagation={false}
-                                                touchReleaseOnEdges={true}
-                                                className="w-full h-full"
-                                            >
-                                                {pub.images.map((img, i) => (
-                                                    <SwiperSlide key={i} className="flex items-center justify-center bg-white h-full">
-                                                        <img
-                                                            src={`${cleanBase}${img}`}
-                                                            alt={`${pub.title} image ${i + 1}`}
-                                                            className="w-full h-full object-contain"
-                                                            loading="eager"
-                                                            decoding="async"
-                                                        />
-                                                    </SwiperSlide>
-                                                ))}
-                                            </Swiper>
-                                        </div>
-                                    </div>
-                                </div>
+                <div className="space-y-16 md:space-y-24">
+                    {publications.map((pub) => (
+                        <div key={pub.image} className="text-center">
+                            <div
+                                className={`${pub.wrapperClassName} rounded-2xl shadow-xl border-2 ${pub.borderClassName} overflow-hidden bg-white`}
+                            >
+                                <img
+                                    src={`${cleanBase}${pub.image}`}
+                                    alt={pub.alt}
+                                    className="w-full h-auto block"
+                                    loading={pub.loading}
+                                    decoding="async"
+                                />
                             </div>
-                            <div className={`md:col-span-3 text-center md:text-left ${index % 2 !== 0 ? 'md:order-1' : 'md:order-2'}`}>
-                                <span className=" text-[#065F46] font-semibold text-sm md:text-base">{pub.tagline}</span>
-                                <h3 className="text-2xl md:text-4xl font-black my-2 md:my-3 text-[#3D3B3A]">{pub.title}</h3>
-                                <p className="text-gray-600 leading-relaxed text-sm md:text-base">{pub.description}</p>
-                            </div>
+                            <p className="mt-6 md:mt-8 max-w-xl mx-auto text-center text-gray-600 leading-relaxed text-sm md:text-base">
+                                {pub.description}
+                            </p>
                         </div>
                     ))}
                 </div>
             </div>
-            <style>{`
-                #publications .swiper-button-next, 
-                #publications .swiper-button-prev {
-                    color: #D35400 !important;
-                    transform: scale(0.6);
-                }
-                #publications .swiper-pagination-bullet-active {
-                    background: #D35400 !important;
-                }
-                .swiper {
-                    touch-action: pan-y !important;
-                }
-            `}</style>
         </section>
     );
 };
